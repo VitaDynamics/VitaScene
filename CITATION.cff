@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use VitaScene in your research, please cite the software using the metadata below."
+type: software
+title: "VitaScene: Geometry-Aware Self-Correcting Harness for 3D Reconstruction"
+authors:
+  - family-names: "Rao"
+    given-names: "Tong"
+    affiliation: "VitaDynamics"
+  - family-names: "Zhang"
+    given-names: "Zhihao"
+    affiliation: "VitaDynamics"
+  - family-names: "Li"
+    given-names: "Keyu"
+    affiliation: "VitaDynamics"
+  - family-names: "Wang"
+    given-names: "Yuntian"
+    affiliation: "VitaDynamics"
+  - family-names: "Qin"
+    given-names: "Hailong"
+    affiliation: "VitaDynamics"
+  - family-names: "Yu"
+    given-names: "Yinan"
+    affiliation: "VitaDynamics"
+version: "0.1.0"
+repository-code: "https://github.com/VitaDynamics/VitaScene"
+url: "https://github.com/VitaDynamics/VitaScene"
+license: Apache-2.0

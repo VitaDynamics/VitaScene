@@ -1,0 +1,5 @@
+# Set the service root, including /v1 only if your provider requires it.
+# Pass --api-key-env NAME on the CLI. Do not put a token in this file.
+[api]
+base_url = "https://example.invalid/v1"
+model = "your-vision-tool-model"

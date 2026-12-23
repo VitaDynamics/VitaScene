@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "vitascene"
+version = "0.1.0"
+description = "Vbot Geometry-Aware Self-Correcting Harness for 3D Reconstruction"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+requires-python = ">=3.11"
+dependencies = ["numpy>=1.26", "Pillow>=10", "opencv-python-headless>=4.8"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff>=0.8"]
+
+[project.urls]
+Repository = "https://github.com/VitaDynamics/VitaScene"
+
+[project.scripts]
+vitascene = "vitascene.cli:main"
+
+[tool.setuptools]
+packages = ["vitascene", "vitascene.author"]
+
+[tool.setuptools.package-data]
+vitascene = ["*.cpp", "assets/*.glb", "assets/*.txt"]
+
+[tool.ruff]
+line-length = 105
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I", "UP", "B"]
