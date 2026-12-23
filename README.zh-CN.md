@@ -16,14 +16,12 @@ VitaScene 把 **3D 重建与多模态 LLM Agent** 结合起来，将带标定信
   <a href="docs/studio.gif"><img src="docs/studio.webp" alt="示例公寓的墙体高度和日照随视角变化，俯视时显示同一户型的平面图" width="500"></a>
 </p>
 
-## 如何用几何观测修正场景
+## 重建流程概览
 
-假设一个柜子在正面照片里刚好贴墙，从侧面看却挡住了门。VitaScene 把候选摆位投回多个机位，结合深度、遮挡和行走轨迹检查冲突。Agent 可以据此重新判断柜子的身份、尺寸或朝向，Harness 再编译场景，核对修改是否损伤了原有观测。
-
-DeepSeek 等多模态模型负责跨视角识别同一件物品并提出修改方案。VitaScene Harness 负责提取几何证据、检索资产、联合试摆与整屋终检。
+图中蓝色文字标出需要 LLM 判断的部分，包括跨视角识别物件、推断墙体与开口、选择资产和颜色，以及提出局部修改。VitaScene Harness 负责测量空间、检索资产、联合试摆和导出前的整屋验收。
 
 <p align="center">
-  <a href="docs/media/VitaScene-Inference-EN.png"><img src="docs/media/VitaScene-Inference-EN.webp" alt="输入、跨机位取证、场景生成、几何检验与局部修订的英文技术流程图" width="930"></a>
+  <a href="docs/media/VitaScene-Workflow-LLM-EN.png"><img src="docs/media/VitaScene-Workflow-LLM-EN.webp" alt="从视频到三维场景的六个步骤，包括准备扫描数据、汇集观测、构建户型、摆放物件、复核草稿和导出场景" width="930"></a>
 </p>
 
 ## 物件与场景资产库
@@ -52,6 +50,16 @@ VitaScene 资产库目前提供 **1,193 件 3D 资产**，后续将逐步扩展�
     </tr>
   </tbody>
 </table>
+
+## 如何用几何观测修正场景
+
+假设一个柜子在正面照片里刚好贴墙，从侧面看却挡住了门。VitaScene 把候选摆位投回多个机位，结合深度、遮挡和行走轨迹检查冲突。
+
+下图以 DeepSeek 为例。模型可以根据检查结果重新判断柜子的类别、尺寸或朝向。Harness 随后重新编译场景，检查门口是否恢复通行，以及修改后的场景是否仍与先前的观测一致。
+
+<p align="center">
+  <a href="docs/media/VitaScene-Inference-EN.png"><img src="docs/media/VitaScene-Inference-EN.webp" alt="以 DeepSeek 为例，展示模型如何提出修改，以及 Harness 如何检查几何冲突、场景完整性和多视角一致性" width="930"></a>
+</p>
 
 ## 先在本地看效果
 

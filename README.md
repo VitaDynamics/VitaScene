@@ -16,14 +16,12 @@ This version uses **low-poly geometry and non-photorealistic rendering**. We foc
   <a href="docs/studio.gif"><img src="docs/studio.webp" alt="A furnished studio example with adjustable wall height, changing sunlight and an overhead floor plan" width="500"></a>
 </p>
 
-## How geometry guides revision
+## Reconstruction workflow
 
-A cabinet may look flush against a wall in one photo yet block a doorway in another. VitaScene projects the proposed placement into multiple views and checks depth, occlusion and the camera path. The agent can then revise the object identity, size or orientation. The harness recompiles the scene and checks which observations the edit gained or lost.
-
-A multimodal model such as DeepSeek identifies the same object across views and proposes edits. The VitaScene harness measures geometry, searches the local catalog, tests placements together and audits the selected scene.
+Blue text marks the decisions the LLM makes. It identifies objects across views, infers walls and openings, chooses assets and colors, and proposes edits. The VitaScene harness measures the space, searches the asset library, tests placements together and checks the whole scene before export.
 
 <p align="center">
-  <a href="docs/media/VitaScene-Inference-EN.png"><img src="docs/media/VitaScene-Inference-EN.webp" alt="Detailed inference workflow showing model decisions, local geometry tools, validation and export" width="930"></a>
+  <a href="docs/media/VitaScene-Workflow-LLM-EN.png"><img src="docs/media/VitaScene-Workflow-LLM-EN.webp" alt="Six steps from video to scene: prepare the scan, gather evidence, build the layout, place objects, review the draft and export the scene" width="930"></a>
 </p>
 
 ## Object and scene libraries
@@ -52,6 +50,16 @@ The VitaScene library currently offers **1,193 3D assets**, with more on the way
     </tr>
   </tbody>
 </table>
+
+## How geometry guides revision
+
+A cabinet may look flush against a wall in one photo yet block a doorway in another. VitaScene projects the proposed placement into multiple views and checks depth, occlusion and the camera path.
+
+The diagram below uses DeepSeek as the LLM agent. It can revise the cabinet’s identity, size or orientation. The harness then rebuilds the scene and checks whether the doorway is clear and the revised scene still matches earlier observations.
+
+<p align="center">
+  <a href="docs/media/VitaScene-Inference-EN.png"><img src="docs/media/VitaScene-Inference-EN.webp" alt="Detailed workflow showing how DeepSeek proposes edits and the harness checks geometry, scene completeness and consistency across views" width="930"></a>
+</p>
 
 ## Try it locally
 
