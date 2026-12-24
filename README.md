@@ -4,7 +4,7 @@
 
 <p align="center"><strong>Geometry-Aware Self-Correcting Harness for 3D Reconstruction</strong></p>
 
-<p align="center"><a href="README.zh-CN.md">简体中文</a> &nbsp;·&nbsp; <a href="https://huggingface.co/datasets/VitaDynamics/VitaScene-Assets">🤗 Object assets on Hugging Face</a> &nbsp;·&nbsp; Scene assets (Coming soon)</p>
+<p align="center"><a href="README.zh-CN.md">简体中文</a> &nbsp;·&nbsp; <a href="https://huggingface.co/datasets/VitaDynamics/VbotScene-Assets">🤗 Object assets on Hugging Face</a> &nbsp;·&nbsp; Scene assets (Coming soon)</p>
 
 VbotScene combines **3D reconstruction with a multimodal LLM agent** to turn a calibrated indoor walkthrough into an editable 3D scene and a floor plan.
 
@@ -26,7 +26,7 @@ Blue text marks the decisions the LLM makes. It identifies objects across views,
 
 ## Object and scene libraries
 
-[VbotScene Assets v2.2](https://huggingface.co/datasets/VitaDynamics/VitaScene-Assets) includes **1,193 indoor objects** across 14 categories. Each object comes with source and license information.
+[VbotScene Assets v2.2](https://huggingface.co/datasets/VitaDynamics/VbotScene-Assets) includes **1,193 indoor objects** across 14 categories. Each object comes with source and license information.
 
 <table width="100%">
   <thead>

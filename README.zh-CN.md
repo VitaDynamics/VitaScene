@@ -4,7 +4,7 @@
 
 <p align="center"><strong>Geometry-Aware Self-Correcting Harness for 3D Reconstruction</strong></p>
 
-<p align="center"><a href="README.md">English</a> &nbsp;·&nbsp; <a href="https://huggingface.co/datasets/VitaDynamics/VitaScene-Assets">🤗 Hugging Face 物件资产库</a> &nbsp;·&nbsp; 整屋场景资产（Coming soon）</p>
+<p align="center"><a href="README.md">English</a> &nbsp;·&nbsp; <a href="https://huggingface.co/datasets/VitaDynamics/VbotScene-Assets">🤗 Hugging Face 物件资产库</a> &nbsp;·&nbsp; 整屋场景资产（Coming soon）</p>
 
 VbotScene 把 **3D 重建与多模态 LLM Agent** 结合起来，将带标定信息的室内视频转换为可编辑的三维场景和户型图。
 
@@ -26,7 +26,7 @@ VbotScene 把 **3D 重建与多模态 LLM Agent** 结合起来，将带标定信
 
 ## 物件与场景资产库
 
-[VbotScene Assets v2.2](https://huggingface.co/datasets/VitaDynamics/VitaScene-Assets) 收录 **1,193 件室内物件**，覆盖 14 个类别，每件物品均附来源和许可信息。
+[VbotScene Assets v2.2](https://huggingface.co/datasets/VitaDynamics/VbotScene-Assets) 收录 **1,193 件室内物件**，覆盖 14 个类别，每件物品均附来源和许可信息。
 
 <table width="100%">
   <thead>
