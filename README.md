@@ -4,7 +4,7 @@
 
 <p align="center"><strong>Geometry-Aware Self-Correcting Harness for 3D Reconstruction</strong></p>
 
-<p align="center"><a href="README.zh-CN.md">简体中文</a> &nbsp;·&nbsp; 🤗 Hugging Face Asset Library (Coming Soon)</p>
+<p align="center"><a href="README.zh-CN.md">简体中文</a> &nbsp;·&nbsp; <a href="https://huggingface.co/datasets/VitaDynamics/VitaScene-Assets">🤗 Object assets on Hugging Face</a> &nbsp;·&nbsp; Scene assets (Coming soon)</p>
 
 VitaScene combines **3D reconstruction with a multimodal LLM agent** to turn a calibrated indoor walkthrough into an editable 3D scene and a floor plan.
 
@@ -26,13 +26,13 @@ Blue text marks the decisions the LLM makes. It identifies objects across views,
 
 ## Object and scene libraries
 
-The VitaScene library currently offers **1,193 3D assets**, with more on the way.
+[VitaScene Assets v2.2](https://huggingface.co/datasets/VitaDynamics/VitaScene-Assets) includes **1,193 indoor objects** across 14 categories. Each object comes with source and license information.
 
 <table width="100%">
   <thead>
     <tr>
       <th width="50%" align="center">Object library</th>
-      <th width="50%" align="center">Scene library</th>
+      <th width="50%" align="center">Scene library preview</th>
     </tr>
   </thead>
   <tbody>
@@ -45,8 +45,8 @@ The VitaScene library currently offers **1,193 3D assets**, with more on the way
       </td>
     </tr>
     <tr>
-      <td width="50%" valign="top">For VitaScene, we convert high-resolution models from Amazon Berkeley Objects, Sand3D, and NVIDIA into low-poly assets. We use Kenney’s low-poly furniture directly.</td>
-      <td width="50%" valign="top">24 homes and offices, all captured and reconstructed in 3D by BoBo, Vita’s quadruped robot.</td>
+      <td width="50%" valign="top"><strong>Lite</strong> includes 400 objects. <strong>Standard</strong> includes all 1,193 lightweight models. <strong>Full</strong> also includes a version of every model with materials.</td>
+      <td width="50%" valign="top">BoBo, Vita’s quadruped robot, captured and reconstructed these 24 homes and offices. The scene files will be available separately.</td>
     </tr>
   </tbody>
 </table>

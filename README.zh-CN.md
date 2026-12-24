@@ -4,7 +4,7 @@
 
 <p align="center"><strong>Geometry-Aware Self-Correcting Harness for 3D Reconstruction</strong></p>
 
-<p align="center"><a href="README.md">English</a> &nbsp;·&nbsp; 🤗 Hugging Face 素材库（Coming Soon）</p>
+<p align="center"><a href="README.md">English</a> &nbsp;·&nbsp; <a href="https://huggingface.co/datasets/VitaDynamics/VitaScene-Assets">🤗 Hugging Face 物件资产库</a> &nbsp;·&nbsp; 整屋场景资产（Coming soon）</p>
 
 VitaScene 把 **3D 重建与多模态 LLM Agent** 结合起来，将带标定信息的室内视频转换为可编辑的三维场景和户型图。
 
@@ -26,13 +26,13 @@ VitaScene 把 **3D 重建与多模态 LLM Agent** 结合起来，将带标定信
 
 ## 物件与场景资产库
 
-VitaScene 资产库目前提供 **1,193 件 3D 资产**，后续将逐步扩展。
+[VitaScene Assets v2.2](https://huggingface.co/datasets/VitaDynamics/VitaScene-Assets) 收录 **1,193 件室内物件**，覆盖 14 个类别，每件物品均附来源和许可信息。
 
 <table width="100%">
   <thead>
     <tr>
       <th width="50%" align="center">物件资产库</th>
-      <th width="50%" align="center">整屋场景库</th>
+      <th width="50%" align="center">整屋场景预览</th>
     </tr>
   </thead>
   <tbody>
@@ -45,8 +45,8 @@ VitaScene 资产库目前提供 **1,193 件 3D 资产**，后续将逐步扩展�
       </td>
     </tr>
     <tr>
-      <td width="50%" valign="top">我们将 Amazon Berkeley Objects、Sand3D 和 NVIDIA 的高精度模型简化为低模，供 VitaScene 使用。Kenney 的低模家具则直接沿用。</td>
-      <td width="50%" valign="top">24 套住宅和办公空间，均由 Vita 的四足机器人 BoBo 采集并完成三维重建。</td>
+      <td width="50%" valign="top"><strong>Lite</strong> 精选 400 件物品。<strong>Standard</strong> 提供全部 1,193 件轻量模型。<strong>Full</strong> 为每件物品另附带材质的模型。</td>
+      <td width="50%" valign="top">这 24 套住宅和办公空间由 Vita 的四足机器人 BoBo 采集并完成三维重建。整屋场景文件将单独发布。</td>
     </tr>
   </tbody>
 </table>
