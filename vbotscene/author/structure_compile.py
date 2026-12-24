@@ -1,4 +1,4 @@
-"""Compile a single-storey boundary draft to VitaScene's editable, *uncut* layout.
+"""Compile a single-storey boundary draft to VbotScene's editable, *uncut* layout.
 
 One physical edge owns one wall group. All spans are absolute coordinates.
 The shared prepare() stage partitions intersecting solids and generates frames

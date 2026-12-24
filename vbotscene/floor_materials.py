@@ -174,7 +174,7 @@ def apply(mat, finish, first, positions, normals):
         roughnessFactor=1.0,
     )
     mat["normalTexture"] = dict(index=first + 1)
-    # Axes in glTF coordinates. On the floor top U,V follow VitaScene X,Y.
+    # Axes in glTF coordinates. On the floor top U,V follow VbotScene X,Y.
     axis = np.abs(normals).argmax(axis=1)
     u = np.array([[0, 0, -1], [1, 0, 0], [1, 0, 0]])[axis]
     v = np.array([[0, 1, 0], [0, 0, -1], [0, 1, 0]])[axis]

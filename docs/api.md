@@ -1,13 +1,13 @@
 # Chat Completions API
 
-VitaScene sends JSON to a standard HTTPS Chat Completions endpoint with an `Authorization: Bearer <API_KEY>` header. Choose a model that accepts JPEG images and native function calls. The client has no default host, model or credential.
+VbotScene sends JSON to a standard HTTPS Chat Completions endpoint with an `Authorization: Bearer <API_KEY>` header. Choose a model that accepts JPEG images and native function calls. The client has no default host, model or credential.
 
 ## Run with your provider
 
 With a key in `DEEPSEEK_API_KEY` and a prepared scan, the following command uses the [official DeepSeek endpoint](https://api-docs.deepseek.com/). Replace the three connection options for another compatible provider. Only run a build when you can share the selected photos, geometry summaries, asset matches and tool previews with that provider. Requests may incur charges.
 
 ```sh
-vitascene build --scan work/scan --output work/result \
+vbotscene build --scan work/scan --output work/result \
   --base-url https://api.deepseek.com \
   --model deepseek-flash --api-key-env DEEPSEEK_API_KEY \
   --send-images --max-requests 34
@@ -15,7 +15,7 @@ vitascene build --scan work/scan --output work/result \
 
 | Option | Meaning |
 | --- | --- |
-| `--base-url` | Service root including any required path, such as `https://example.invalid/v1`. VitaScene appends `/chat/completions` once. |
+| `--base-url` | Service root including any required path, such as `https://example.invalid/v1`. VbotScene appends `/chat/completions` once. |
 | `--model` | Model ID accepted by the endpoint. A provider alias can change. Use a pinned ID for reproducibility when available. |
 | `--api-key-env` | Name of the environment variable holding the token. Only the HTTP authorization header receives the token. |
 
@@ -78,13 +78,13 @@ The service returns HTTP 200 with a JSON object. Each tool call has its own ID.
 }
 ```
 
-VitaScene appends the assistant tool calls followed by one result for each call ID. For example, the result for `call_1` can look like this.
+VbotScene appends the assistant tool calls followed by one result for each call ID. For example, the result for `call_1` can look like this.
 
 ```json
 {"role":"tool","tool_call_id":"call_1","content":"{\"ok\":true}"}
 ```
 
-For [DeepSeek thinking mode](https://api-docs.deepseek.com/guides/thinking_mode/), accepted assistant tool turns retain the provider's `reasoning_content` in memory for subsequent requests in that conversation. VitaScene omits the field when the provider omits it. The field is excluded from usage logs and exports. A discarded or truncated batch adds no assistant turn.
+For [DeepSeek thinking mode](https://api-docs.deepseek.com/guides/thinking_mode/), accepted assistant tool turns retain the provider's `reasoning_content` in memory for subsequent requests in that conversation. VbotScene omits the field when the provider omits it. The field is excluded from usage logs and exports. A discarded or truncated batch adds no assistant turn.
 
 ## Optional local configuration
 
@@ -96,14 +96,14 @@ base_url = "https://api.deepseek.com"
 model = "deepseek-flash"
 ```
 
-Explicit CLI values take precedence over environment variables and then TOML settings. `VITASCENE_API_URL` remains a **complete** endpoint URL, and `VITASCENE_MODEL` supplies the model ID. With no `--api-key-env`, set exactly one of `VITASCENE_API_KEY` or `VITASCENE_API_KEY_FILE`. The latter points to a private file containing a single ASCII token. A trailing newline is fine.
+Explicit CLI values take precedence over environment variables and then TOML settings. `VBOTSCENE_API_URL` remains a **complete** endpoint URL, and `VBOTSCENE_MODEL` supplies the model ID. With no `--api-key-env`, set exactly one of `VBOTSCENE_API_KEY` or `VBOTSCENE_API_KEY_FILE`. The latter points to a private file containing a single ASCII token. A trailing newline is fine.
 
 The optional `[api]` settings `max_tokens` and `timeout` default to 131072 output tokens per response and 1500 seconds per blocking socket operation. Reduce the token cap if your service requires it. Small tasks can request fewer tokens. The client rejects embedded credentials, query strings and fragments and does not follow redirects.
 
 To check the local configuration without sending a request, run the following with the sample TOML and your environment variable set.
 
 ```sh
-python -c 'from vitascene.author.client import configured; print(configured("api.toml", api_key_env="DEEPSEEK_API_KEY").model)'
+python -c 'from vbotscene.author.client import configured; print(configured("api.toml", api_key_env="DEEPSEEK_API_KEY").model)'
 ```
 
 ## Validation and retries

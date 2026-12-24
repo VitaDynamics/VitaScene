@@ -104,7 +104,7 @@ def save(
     textures = {}
     dst = Path(path)
     doc = dict(
-        asset=dict(version="2.0", generator="VitaScene"),
+        asset=dict(version="2.0", generator="VbotScene"),
         scene=0,
         scenes=[dict(nodes=[])],
         nodes=[],

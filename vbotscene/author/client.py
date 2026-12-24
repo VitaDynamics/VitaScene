@@ -153,22 +153,22 @@ def configured(config_path=None, *, request_limit=34, base_url=None, model=None,
             raise ValueError("Only [api] base_url, endpoint, model, timeout and max_tokens are allowed")
         if "base_url" in api and "endpoint" in api:
             raise ValueError("Choose either base_url or endpoint")
-    url = os.getenv("VITASCENE_API_URL", api.get("endpoint"))
+    url = os.getenv("VBOTSCENE_API_URL", api.get("endpoint"))
     if base_url is not None:
         url = _chat_url(base_url)
     elif url is None and "base_url" in api:
         url = _chat_url(api["base_url"])
     if model is None:
-        model = os.getenv("VITASCENE_MODEL", api.get("model"))
+        model = os.getenv("VBOTSCENE_MODEL", api.get("model"))
     if api_key_env is not None:
         if not api_key_env.isascii() or not api_key_env.isidentifier() or not os.getenv(api_key_env):
             raise ValueError("--api-key-env must name a nonempty environment variable")
         key = os.environ[api_key_env]
     else:
-        key = os.getenv("VITASCENE_API_KEY")
-        key_file = os.getenv("VITASCENE_API_KEY_FILE")
+        key = os.getenv("VBOTSCENE_API_KEY")
+        key_file = os.getenv("VBOTSCENE_API_KEY_FILE")
         if bool(key) == bool(key_file):
-            raise ValueError("Set VITASCENE_API_KEY or specify --api-key-env (one credential source)")
+            raise ValueError("Set VBOTSCENE_API_KEY or specify --api-key-env (one credential source)")
         if key_file:
             try:
                 key = Path(key_file).read_text(encoding="ascii").strip()

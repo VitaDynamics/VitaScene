@@ -1,7 +1,7 @@
 cff-version: 1.2.0
-message: "If you use VitaScene in your research, please cite the software using the metadata below."
+message: "If you use VbotScene in your research, please cite the software using the metadata below."
 type: software
-title: "VitaScene: Geometry-Aware Self-Correcting Harness for 3D Reconstruction"
+title: "VbotScene: Geometry-Aware Self-Correcting Harness for 3D Reconstruction"
 authors:
   - family-names: "Rao"
     given-names: "Tong"
@@ -22,6 +22,6 @@ authors:
     given-names: "Yinan"
     affiliation: "VitaDynamics"
 version: "0.1.0"
-repository-code: "https://github.com/VitaDynamics/VitaScene"
-url: "https://github.com/VitaDynamics/VitaScene"
+repository-code: "https://github.com/VitaDynamics/VbotScene"
+url: "https://github.com/VitaDynamics/VbotScene"
 license: Apache-2.0

@@ -8,8 +8,8 @@ from pathlib import Path
 
 import numpy as np
 
-from vitascene.colmap import prepare
-from vitascene.scan import Scan
+from vbotscene.colmap import prepare
+from vbotscene.scan import Scan
 
 
 class SyntheticCaptureTests(unittest.TestCase):

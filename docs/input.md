@@ -1,10 +1,10 @@
 # Prepare a video and a metric COLMAP reconstruction
 
-VitaScene expects a video with calibrated poses in a shared, **Z-up world measured in metres**. Prepare the scan locally before starting reconstruction.
+VbotScene expects a video with calibrated poses in a shared, **Z-up world measured in metres**. Prepare the scan locally before starting reconstruction.
 
 ~~~sh
-vitascene prepare --input capture --output scan
-vitascene check --scan scan
+vbotscene prepare --input capture --output scan
+vbotscene check --scan scan
 ~~~
 
 Use a fresh output directory. The first command decodes selected video frames, converts cameras and depth, and reports measurement coverage. The second checks the prepared arrays and images. Both run offline. Supply poses, gravity alignment and metric scale upstream.
@@ -17,7 +17,7 @@ If you already have calibrated poses and depth or sparse tracks, skip to the [ca
 - [Pi3X](https://github.com/yyfz/Pi3#introducing-pi3x-engineering-update) can use known intrinsics, poses or depth. Its scale estimate is approximate. Invert its camera-to-world poses when writing COLMAP extrinsics.
 - [LoopMap](https://github.com/facebookresearch/loopmap) refines camera poses and geometry over multiple passes. Its `loopmap-export-colmap` tool writes a binary COLMAP model.
 
-**Keep the per-view data.** A standalone PLY point cloud lacks the camera and frame associations that VitaScene needs. For each selected frame, retain aligned depth or COLMAP observations linked to 3D points. If the model resized or cropped the images, match the intrinsics, depth and video to the same pixel grid. Check scale against a measured distance and align the floor before import.
+**Keep the per-view data.** A standalone PLY point cloud lacks the camera and frame associations that VbotScene needs. For each selected frame, retain aligned depth or COLMAP observations linked to 3D points. If the model resized or cropped the images, match the intrinsics, depth and video to the same pixel grid. Check scale against a measured distance and align the floor before import.
 
 ## Capture directory
 
@@ -43,7 +43,7 @@ Use one consistent [COLMAP sparse model format](https://colmap.github.io/format.
 2. Establish a local frame with the floor horizontal and positive Z pointing up. For a monocular reconstruction, use known metric camera positions with COLMAP's `model_aligner` or fit a similarity transform from measured reference points. With one known distance, the scale factor is the measured metres divided by the reconstructed distance. Obtain orientation separately from gravity or a level floor. Transform all camera poses and landmarks together. Scale any depth computed in the original reconstruction units by the same factor. Depth already measured in metres needs no rescaling.
 3. Check one independent distance and inspect a few reprojections. A numerically valid reconstruction can still have the wrong scale or orientation. Validate this upstream before using room dimensions or clearance estimates.
 
-For new captures, a calibrated stereo or RGB-D rig gives a physical reference. One option for pose estimation is [ORB-SLAM3](https://github.com/UZ-SLAMLab/ORB_SLAM3) with stereo or RGB-D input. Convert its poses to the COLMAP convention and align gravity before import. With a monocular camera, [COLMAP geo-registration](https://colmap.github.io/faq.html#geo-registration) against known camera centres and a separately checked measured length is a practical alternative. These upstream tools run separately from VitaScene.
+For new captures, a calibrated stereo or RGB-D rig gives a physical reference. One option for pose estimation is [ORB-SLAM3](https://github.com/UZ-SLAMLab/ORB_SLAM3) with stereo or RGB-D input. Convert its poses to the COLMAP convention and align gravity before import. With a monocular camera, [COLMAP geo-registration](https://colmap.github.io/faq.html#geo-registration) against known camera centres and a separately checked measured length is a practical alternative. These upstream tools run separately from VbotScene.
 
 ### Map video frames explicitly
 

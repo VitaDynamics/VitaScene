@@ -1,7 +1,7 @@
 """Generate a calibrated RGB-D scan of adjoining rooms using only NumPy and Pillow.
 
 python examples/synthetic_scan.py --output work/synthetic
-vitascene plan --scan work/synthetic --output work/plan
+vbotscene plan --scan work/synthetic --output work/plan
 """
 
 import argparse

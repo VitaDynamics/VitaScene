@@ -4,7 +4,7 @@ Every command uses a new directory. Keep the original scan and all run files tog
 
 ## What counts as a finished reconstruction?
 
-After `vitascene build`, check the process exit code and the root `summary.json` before loading the scene.
+After `vbotscene build`, check the process exit code and the root `summary.json` before loading the scene.
 
 | Outcome | How to identify it | What to use |
 | --- | --- | --- |

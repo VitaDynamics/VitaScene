@@ -12,7 +12,7 @@ import numpy as np
 
 from .casework import mount_warnings
 
-_SOURCE = "vitascene.floor_recovery"
+_SOURCE = "vbotscene.floor_recovery"
 PITCH = 0.09
 Z_TOL = 0.12  # Maximum departure from an authored reference plane, in metres.
 
@@ -370,7 +370,10 @@ def repair_floors(scene: dict, points: np.ndarray, eyes: np.ndarray, infer=True)
     anchors, prior = [], []
     for g in groups:
         if g["role"] == "floor":
-            target = prior if g.get("source") == _SOURCE else anchors
+            # Older exports use the same recovery tag under a different package name.
+            source = g.get("source")
+            recovered = isinstance(source, str) and source.endswith(".floor_recovery")
+            target = prior if recovered else anchors
             target.extend(g.get("boxes", []))
     floors = anchors + prior
     eyes = _xyz(eyes)

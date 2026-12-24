@@ -1,9 +1,9 @@
 """Generate a metric video capture with known COLMAP cameras and aligned depth.
 
 python examples/synthetic_capture.py --output work/capture --rooms 2
-vitascene prepare --input work/capture --output work/scan
-vitascene check --scan work/scan
-vitascene plan --scan work/scan --output work/plan
+vbotscene prepare --input work/capture --output work/scan
+vbotscene check --scan work/scan
+vbotscene plan --scan work/scan --output work/plan
 """
 
 import argparse

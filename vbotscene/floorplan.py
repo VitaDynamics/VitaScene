@@ -501,9 +501,9 @@ def _svg(levels, summary):
     s = [
         f'<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="{total}" viewBox="0 0 1200 {total}" '
         'font-family="system-ui, PingFang SC, Microsoft YaHei, sans-serif">',
-        "<title>VitaScene 选版户型示意图</title>",
+        "<title>VbotScene 选版户型示意图</title>",
         _box(0, 0, 1200, total, "#f0f5f4"),
-        _text(40, 43, "VitaScene   /   户型分间", 24, weight=700),
+        _text(40, 43, "VbotScene   /   户型分间", 24, weight=700),
         _text(
             1150, 43, f"功能区标记 {summary['zones']}    待核对 {summary['warnings']}", 14, MUTED, "end"
         ),

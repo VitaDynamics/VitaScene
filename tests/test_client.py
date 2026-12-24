@@ -8,9 +8,9 @@ from pathlib import Path
 from unittest.mock import patch
 from uuid import uuid4
 
-from vitascene.author import client
-from vitascene.author.draft_recovery import RequestBudgetExhausted
-from vitascene.author.output_budget import assistant_turn, checked_calls, completion_payload
+from vbotscene.author import client
+from vbotscene.author.draft_recovery import RequestBudgetExhausted
+from vbotscene.author.output_budget import assistant_turn, checked_calls, completion_payload
 
 ENDPOINT = "https://example.invalid/v1/chat/completions"
 MODEL = "vision-tools"
@@ -55,7 +55,7 @@ class TransportTests(unittest.TestCase):
     def test_file_config_and_key_are_local_until_invocation(self):
         key_file = self.tmp / "key"
         key_file.write_text(self.key + "\n")
-        os.environ["VITASCENE_API_KEY_FILE"] = str(key_file)
+        os.environ["VBOTSCENE_API_KEY_FILE"] = str(key_file)
         complete = client.configured(self.cfg, request_limit=1)
         self.assertEqual(complete.model, MODEL)
         self.assertEqual(complete.request_limit, 1)
@@ -87,9 +87,9 @@ class TransportTests(unittest.TestCase):
 
     def test_environment_alone_and_with_file(self):
         os.environ.update(
-            VITASCENE_API_KEY=self.key,
-            VITASCENE_API_URL="https://test.invalid/chat",
-            VITASCENE_MODEL="custom",
+            VBOTSCENE_API_KEY=self.key,
+            VBOTSCENE_API_URL="https://test.invalid/chat",
+            VBOTSCENE_MODEL="custom",
         )
         for path in (None, self.cfg):
             complete = client.configured(path)
@@ -101,9 +101,9 @@ class TransportTests(unittest.TestCase):
     def test_base_url_model_and_explicit_key_source(self):
         os.environ.update(
             TEST_MODEL_KEY=self.key,
-            VITASCENE_API_KEY="unused",
-            VITASCENE_API_URL=ENDPOINT,
-            VITASCENE_MODEL="unused-model",
+            VBOTSCENE_API_KEY="unused",
+            VBOTSCENE_API_URL=ENDPOINT,
+            VBOTSCENE_MODEL="unused-model",
         )
         for prefix, path in (
             ("", "/chat/completions"),
@@ -130,7 +130,7 @@ class TransportTests(unittest.TestCase):
             self.assertEqual(headers["Content-Type"], "application/json")
 
     def test_toml_base_url_and_bad_overrides(self):
-        os.environ["VITASCENE_API_KEY"] = self.key
+        os.environ["VBOTSCENE_API_KEY"] = self.key
         self.cfg.write_text(f'[api]\nbase_url = "https://model.invalid/v1"\nmodel = "{MODEL}"\n')
         client.configured(self.cfg)([], [])
         self.assertEqual(self.conn.request.call_args.args[1], "/v1/chat/completions")
@@ -168,7 +168,7 @@ class TransportTests(unittest.TestCase):
     def test_missing_and_ambiguous_credentials_fail_before_network(self):
         with self.assertRaises(ValueError):
             client.configured(self.cfg)
-        os.environ.update(VITASCENE_API_KEY=self.key, VITASCENE_API_KEY_FILE="unused")
+        os.environ.update(VBOTSCENE_API_KEY=self.key, VBOTSCENE_API_KEY_FILE="unused")
         with self.assertRaises(ValueError):
             client.configured(self.cfg)
         self.connection.assert_not_called()

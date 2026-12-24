@@ -1,10 +1,10 @@
 # Asset credits
 
-VitaScene uses lightweight 3D assets to represent objects in reconstructed scenes. We thank the original creators and dataset teams. Source assets and derived meshes retain their respective terms.
+VbotScene uses lightweight 3D assets to represent objects in reconstructed scenes. We thank the original creators and dataset teams. Source assets and derived meshes retain their respective terms.
 
 ## Included with the code
 
-[Kenney Furniture Kit 2.0](https://kenney.nl/assets/furniture-kit) by Kenney supplies 140 ready-made low-poly models. The [original notice](../vitascene/assets/Kenney-License.txt) accompanies the kit under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The starter catalog also contains 83 parametric templates.
+[Kenney Furniture Kit 2.0](https://kenney.nl/assets/furniture-kit) by Kenney supplies 140 ready-made low-poly models. The [original notice](../vbotscene/assets/Kenney-License.txt) accompanies the kit under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The starter catalog also contains 83 parametric templates.
 
 ## Additional sources used in asset development
 
@@ -20,4 +20,4 @@ Dataset, archive and benchmark credits go to Matthieu Guillaumin, Thomas Diderik
 
 The object gallery shows 24 original parametric designs. The 24 reconstructed scenes show earlier results from a separate research catalog. The [scene credit ledger](scene-credits.csv) lists the external templates identified in those scenes, with source links and processing notes. The ledger identifies historical Kenney matches by template ID. The gallery does not distribute the external model files.
 
-[Back to VitaScene](../README.md)
+[Back to VbotScene](../README.md)

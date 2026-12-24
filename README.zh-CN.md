@@ -1,12 +1,12 @@
 <h1 align="center">
-  <img src="docs/media/VitaScene.gif" width="485" alt="Vbot · VitaScene">
+  <img src="docs/media/VbotScene.gif" width="506" alt="Vbot · VbotScene">
 </h1>
 
 <p align="center"><strong>Geometry-Aware Self-Correcting Harness for 3D Reconstruction</strong></p>
 
 <p align="center"><a href="README.md">English</a> &nbsp;·&nbsp; <a href="https://huggingface.co/datasets/VitaDynamics/VitaScene-Assets">🤗 Hugging Face 物件资产库</a> &nbsp;·&nbsp; 整屋场景资产（Coming soon）</p>
 
-VitaScene 把 **3D 重建与多模态 LLM Agent** 结合起来，将带标定信息的室内视频转换为可编辑的三维场景和户型图。
+VbotScene 把 **3D 重建与多模态 LLM Agent** 结合起来，将带标定信息的室内视频转换为可编辑的三维场景和户型图。
 
 准备好[多模态模型的 API 密钥](docs/api.md)和一段[室内视频](docs/input.md)，开始创作你的第一个 3D 场景吧！
 
@@ -18,15 +18,15 @@ VitaScene 把 **3D 重建与多模态 LLM Agent** 结合起来，将带标定信
 
 ## 重建流程概览
 
-图中蓝色文字标出需要 LLM 判断的部分，包括跨视角识别物件、推断墙体与开口、选择资产和颜色，以及提出局部修改。VitaScene Harness 负责测量空间、检索资产、联合试摆和导出前的整屋验收。
+图中蓝色文字标出需要 LLM 判断的部分，包括跨视角识别物件、推断墙体与开口、选择资产和颜色，以及提出局部修改。VbotScene Harness 负责测量空间、检索资产、联合试摆和导出前的整屋验收。
 
 <p align="center">
-  <a href="docs/media/VitaScene-Workflow-LLM-EN.png"><img src="docs/media/VitaScene-Workflow-LLM-EN.webp" alt="从视频到三维场景的六个步骤，包括准备扫描数据、汇集观测、构建户型、摆放物件、复核草稿和导出场景" width="930"></a>
+  <a href="docs/media/VbotScene-Workflow-LLM-EN.png"><img src="docs/media/VbotScene-Workflow-LLM-EN.webp" alt="从视频到三维场景的六个步骤，包括准备扫描数据、汇集观测、构建户型、摆放物件、复核草稿和导出场景" width="930"></a>
 </p>
 
 ## 物件与场景资产库
 
-[VitaScene Assets v2.2](https://huggingface.co/datasets/VitaDynamics/VitaScene-Assets) 收录 **1,193 件室内物件**，覆盖 14 个类别，每件物品均附来源和许可信息。
+[VbotScene Assets v2.2](https://huggingface.co/datasets/VitaDynamics/VitaScene-Assets) 收录 **1,193 件室内物件**，覆盖 14 个类别，每件物品均附来源和许可信息。
 
 <table width="100%">
   <thead>
@@ -38,10 +38,10 @@ VitaScene 把 **3D 重建与多模态 LLM Agent** 结合起来，将带标定信
   <tbody>
     <tr>
       <td width="50%" align="center" valign="top">
-        <a href="docs/media/VitaScene-Objects.gif"><img src="docs/media/VitaScene-Objects.webp" width="100%" alt="24 件自制参数化物件旋转展示"></a>
+        <a href="docs/media/VbotScene-Objects.gif"><img src="docs/media/VbotScene-Objects.webp" width="100%" alt="24 件自制参数化物件旋转展示"></a>
       </td>
       <td width="50%" align="center" valign="top">
-        <a href="docs/media/VitaScene-Scenes.gif"><img src="docs/media/VitaScene-Scenes.webp" width="100%" alt="24 套整屋场景旋转展示"></a>
+        <a href="docs/media/VbotScene-Scenes.gif"><img src="docs/media/VbotScene-Scenes.webp" width="100%" alt="24 套整屋场景旋转展示"></a>
       </td>
     </tr>
     <tr>
@@ -53,12 +53,12 @@ VitaScene 把 **3D 重建与多模态 LLM Agent** 结合起来，将带标定信
 
 ## 如何用几何观测修正场景
 
-假设一个柜子在正面照片里刚好贴墙，从侧面看却挡住了门。VitaScene 把候选摆位投回多个机位，结合深度、遮挡和行走轨迹检查冲突。
+假设一个柜子在正面照片里刚好贴墙，从侧面看却挡住了门。VbotScene 把候选摆位投回多个机位，结合深度、遮挡和行走轨迹检查冲突。
 
 下图以 DeepSeek 为例。模型可以根据检查结果重新判断柜子的类别、尺寸或朝向。Harness 随后重新编译场景，检查门口是否恢复通行，以及修改后的场景是否仍与先前的观测一致。
 
 <p align="center">
-  <a href="docs/media/VitaScene-Inference-EN.png"><img src="docs/media/VitaScene-Inference-EN.webp" alt="以 DeepSeek 为例，展示模型如何提出修改，以及 Harness 如何检查几何冲突、场景完整性和多视角一致性" width="930"></a>
+  <a href="docs/media/VbotScene-Inference-EN.png"><img src="docs/media/VbotScene-Inference-EN.webp" alt="以 DeepSeek 为例，展示模型如何提出修改，以及 Harness 如何检查几何冲突、场景完整性和多视角一致性" width="930"></a>
 </p>
 
 ## 先在本地看效果
@@ -68,12 +68,12 @@ VitaScene 把 **3D 重建与多模态 LLM Agent** 结合起来，将带标定信
 **使用实拍视频时**，建议先选用 [VGGT](https://github.com/facebookresearch/vggt)、[Pi3X](https://github.com/yyfz/Pi3#introducing-pi3x-engineering-update) 或 [LoopMap](https://github.com/facebookresearch/loopmap) 这类前馈重建模型，从有重叠视野的关键帧估计相机位姿并生成点云。模型需单独运行。请保留原视频帧号，按[输入协议](docs/input.md#reconstruct-video-keyframes)整理米制 COLMAP 数据。下方两个示例都可跳过这一步。
 
 ```sh
-git clone https://github.com/VitaDynamics/VitaScene.git
-cd VitaScene
+git clone https://github.com/VitaDynamics/VbotScene.git
+cd VbotScene
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install -e .
-vitascene compile examples/studio.json --output work/studio
+vbotscene compile examples/studio.json --output work/studio
 ```
 
 打开 `work/studio/full.glb` 查看全高墙，`low.glb` 查看水平剖切，`plan.svg` 查看户型。编辑 `examples/studio.json` 即可改动门窗和家具。每次运行使用新的输出目录。
@@ -82,9 +82,9 @@ vitascene compile examples/studio.json --output work/studio
 
 ```sh
 python examples/synthetic_capture.py --output work/capture --rooms 2
-vitascene prepare --input work/capture --output work/scan
-vitascene check --scan work/scan
-vitascene plan --scan work/scan --output work/plan
+vbotscene prepare --input work/capture --output work/scan
+vbotscene check --scan work/scan
+vbotscene plan --scan work/scan --output work/plan
 ```
 
 检查 `work/plan/structure/run/` 下的 `ground.jpg`、`planes.jpg` 和 `opening.json`，核对平面、地面和首轮机位。这几个步骤都不调用模型。合成扫描和上面的带家具示例是两套独立数据。
@@ -99,7 +99,7 @@ vitascene plan --scan work/scan --output work/plan
 
 ### 接入模型
 
-VitaScene 使用标准 **Chat Completions** 接口。客户端向 `{base_url}/chat/completions` 发送 HTTPS POST 请求，正文为 JSON，鉴权头为 `Authorization: Bearer <API_KEY>`。服务需支持图像输入和原生工具调用。
+VbotScene 使用标准 **Chat Completions** 接口。客户端向 `{base_url}/chat/completions` 发送 HTTPS POST 请求，正文为 JSON，鉴权头为 `Authorization: Bearer <API_KEY>`。服务需支持图像输入和原生工具调用。
 
 我们推荐 [DeepSeek-V4.1-Flash-1214](https://api-docs.deepseek.com/news/news261214/)。[官方 API](https://api-docs.deepseek.com/) 使用 `deepseek-flash`。使用其他兼容服务时，请填写对应的服务地址和模型 ID。
 
@@ -108,7 +108,7 @@ VitaScene 使用标准 **Chat Completions** 接口。客户端向 `{base_url}/ch
 执行下方命令会向指定服务发送选中的实拍、几何摘要、资产匹配结果和工具预览。请确认有权分享这些数据，调用可能产生费用。
 
 ```sh
-vitascene build --scan work/scan --output work/result \
+vbotscene build --scan work/scan --output work/result \
   --base-url https://api.deepseek.com \
   --model deepseek-flash --api-key-env DEEPSEEK_API_KEY \
   --send-images --max-requests 34
@@ -135,25 +135,25 @@ vitascene build --scan work/scan --output work/result \
 
 <a id="citation"></a>
 
-## 引用 VitaScene
+## 引用 VbotScene
 
-如果本项目对你的研究有帮助，欢迎引用 [VitaDynamics/VitaScene](https://github.com/VitaDynamics/VitaScene)。可下载 [BibTeX](VitaScene.bib) 或 [CITATION.cff](CITATION.cff)。
+如果本项目对你的研究有帮助，欢迎引用 [VitaDynamics/VbotScene](https://github.com/VitaDynamics/VbotScene)。可下载 [BibTeX](VbotScene.bib) 或 [CITATION.cff](CITATION.cff)。
 
 ~~~bibtex
-@software{vitadynamics2026vitascene,
+@software{vitadynamics2026vbotscene,
   author       = {Rao, Tong and Zhang, Zhihao and Li, Keyu and
                   Wang, Yuntian and Qin, Hailong and Yu, Yinan},
-  title        = {{VitaScene}: Geometry-Aware Self-Correcting Harness for 3D Reconstruction},
+  title        = {{VbotScene}: Geometry-Aware Self-Correcting Harness for 3D Reconstruction},
   organization = {VitaDynamics},
   year         = {2026},
   version      = {0.1.0},
-  url          = {https://github.com/VitaDynamics/VitaScene}
+  url          = {https://github.com/VitaDynamics/VbotScene}
 }
 ~~~
 
 ## 许可协议
 
-VitaScene 采用 Apache 2.0 许可证发布。第三方资产遵循各自的许可协议，详见[第三方声明](THIRD_PARTY_NOTICES.md)。
+VbotScene 采用 Apache 2.0 许可证发布。第三方资产遵循各自的许可协议，详见[第三方声明](THIRD_PARTY_NOTICES.md)。
 
 ---
 

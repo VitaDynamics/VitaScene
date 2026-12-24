@@ -10,9 +10,9 @@ from pathlib import Path
 import numpy as np
 from PIL import Image
 
-from vitascene.author.scan import Scan as AuthorScan
-from vitascene.colmap import prepare
-from vitascene.scan import Scan
+from vbotscene.author.scan import Scan as AuthorScan
+from vbotscene.colmap import prepare
+from vbotscene.scan import Scan
 
 try:
     import cv2

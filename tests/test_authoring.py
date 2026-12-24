@@ -9,10 +9,10 @@ import unittest
 from pathlib import Path
 from unittest.mock import Mock
 
-from vitascene.asset_manifest import BUNDLED_ASSETS
-from vitascene.author import client, full_scene
-from vitascene.author.draft_recovery import RequestBudgetExhausted
-from vitascene.author.output_budget import TruncationLimit, checked_calls
+from vbotscene.asset_manifest import BUNDLED_ASSETS
+from vbotscene.author import client, full_scene
+from vbotscene.author.draft_recovery import RequestBudgetExhausted
+from vbotscene.author.output_budget import TruncationLimit, checked_calls
 
 
 def studio_actions():

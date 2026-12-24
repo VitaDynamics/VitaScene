@@ -69,7 +69,7 @@ def summarize(scan, measurements, seen):
     """
     if not measurements or not all(hasattr(scan, k) for k in ("K", "poses", "eyes", "valid", "z")):
         return {}
-    # VitaScene scans use aligned pinhole images. Do not project raw distorted imagery as pinhole.
+    # VbotScene scans use aligned pinhole images. Do not project raw distorted imagery as pinhole.
     if not getattr(scan, "undistorted", False) and any(
         np.any(getattr(scan, k, None))
         for k in ("distortion", "dist_coeffs", "distCoeffs", "distortion_coefficients")

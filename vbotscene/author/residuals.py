@@ -30,7 +30,7 @@ class SurfaceGaps:
         x, y = x * step, y * step
         rays = np.column_stack((x, y, np.ones_like(x))) @ self.unproject[i].T
         xyz = s.eyes[i] + rays * ref[y, x, None]
-        # VitaScene's ground reference is z=0. Exclude floor and ceiling from this
+        # VbotScene's ground reference is z=0. Exclude floor and ceiling from this
         # furniture review. Floor continuity has a separate camera/slab audit.
         keep = (xyz[:, 2] >= 0.12) & (xyz[:, 2] < 2.30)
         if keep.any():

@@ -9,8 +9,8 @@ from unittest.mock import patch
 
 import pytest
 
-from vitascene.author import photo_inventory
-from vitascene.cli import main
+from vbotscene.author import photo_inventory
+from vbotscene.cli import main
 
 EXAMPLE = Path(__file__).resolve().parents[1] / "examples/studio.json"
 
@@ -18,7 +18,7 @@ EXAMPLE = Path(__file__).resolve().parents[1] / "examples/studio.json"
 def test_compile_studio_and_reject_overwrite(tmp_path):
     out = tmp_path / "studio"
     args = ["compile", str(EXAMPLE), "--output", str(out)]
-    with patch("vitascene.author.client.HTTPSConnection") as connect:
+    with patch("vbotscene.author.client.HTTPSConnection") as connect:
         with redirect_stdout(io.StringIO()) as stdout:
             main(args)
         assert json.loads(stdout.getvalue())["components"] > 0
@@ -32,7 +32,7 @@ def test_compile_studio_and_reject_overwrite(tmp_path):
         magic, version, length, size, chunk = struct.unpack_from("<4sIII4s", data)
         assert (magic, version, length, chunk) == (b"glTF", 2, len(data), b"JSON")
         doc = json.loads(data[20 : 20 + size])
-        assert doc["asset"]["generator"] == "VitaScene"
+        assert doc["asset"]["generator"] == "VbotScene"
         assert {"wall", "floor", "furniture"} <= {node["extras"]["role"] for node in doc["nodes"]}
         assert any("normalTexture" in mat for mat in doc["materials"])
         assert all("uri" not in image for image in doc["images"])
@@ -41,7 +41,7 @@ def test_compile_studio_and_reject_overwrite(tmp_path):
 
 
 def test_build_requires_explicit_image_sharing_flag(tmp_path):
-    with patch("vitascene.author.client.configured") as connect:
+    with patch("vbotscene.author.client.configured") as connect:
         with redirect_stderr(io.StringIO()) as stderr, pytest.raises(SystemExit) as error:
             main(["build", "--scan", str(tmp_path), "--output", str(tmp_path / "result")])
     assert error.value.code == 2

@@ -13,7 +13,7 @@ import numpy as np
 @functools.lru_cache(maxsize=1)
 def _renderer():
     # Build a private, short-lived library once per process. No precompiled binary required.
-    with tempfile.TemporaryDirectory(prefix="vitascene-") as folder:
+    with tempfile.TemporaryDirectory(prefix="vbotscene-") as folder:
         path = Path(folder) / "raster.so"
         subprocess.run(
             [

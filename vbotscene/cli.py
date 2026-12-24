@@ -29,7 +29,7 @@ def check_scan(path):
 
 
 def _parser():
-    parser = argparse.ArgumentParser(prog="vitascene", description=__doc__)
+    parser = argparse.ArgumentParser(prog="vbotscene", description=__doc__)
     sub = parser.add_subparsers(dest="command", required=True)
     prepare = sub.add_parser("prepare", help="Align video, COLMAP poses and depth in metres")
     prepare.add_argument("--input", type=Path, required=True, help="Capture directory")
@@ -114,7 +114,7 @@ def main(argv=None):
     try:
         result = _execute(args)
     except (OSError, ValueError, RuntimeError) as exc:
-        parser.exit(1, f"vitascene: {exc}\n")
+        parser.exit(1, f"vbotscene: {exc}\n")
     print(json.dumps(result, ensure_ascii=False, allow_nan=False))
     if args.command == "build" and result.get("status") == "diagnostic":
         parser.exit(3, "Diagnostic draft only. Inspect summary.json before using any output.\n")

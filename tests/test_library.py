@@ -8,13 +8,13 @@ from pathlib import Path
 
 import numpy as np
 
-from vitascene.asset_manifest import BUNDLED_ASSETS, manifest, mount_warnings
-from vitascene.author.audit import inventory
-from vitascene.author.catalog import Catalog, offered_assets, search_batch
-from vitascene.author.library import search
-from vitascene.author.spatial_identity import template_categories
-from vitascene.forms import PARAMETRIC
-from vitascene.geometry import build
+from vbotscene.asset_manifest import BUNDLED_ASSETS, manifest, mount_warnings
+from vbotscene.author.audit import inventory
+from vbotscene.author.catalog import Catalog, offered_assets, search_batch
+from vbotscene.author.library import search
+from vbotscene.author.spatial_identity import template_categories
+from vbotscene.forms import PARAMETRIC
+from vbotscene.geometry import build
 
 
 def furniture(name, size, turn=0):
